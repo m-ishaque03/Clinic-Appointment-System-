@@ -1,4 +1,4 @@
-﻿# Clinic Appointment Management System
+# Clinic Appointment Management System
 
 A Flask-based clinic appointment management system with a vanilla HTML/CSS/JavaScript frontend and JSON-only data storage. The project follows the requirements in `agent.md` and keeps the frontend, backend, and database separated.
 
@@ -206,3 +206,15 @@ When an admin adds a doctor from **Admin → Manage doctors**, the form requires
 The doctor can then sign in at `/login` using the email and password provided by the admin. Successful doctor logins open `/doctor/dashboard`, where the doctor can see assigned appointments and confirm, reject, or complete them.
 
 From **Admin → Manage users**, the admin can see patient, doctor, and admin accounts, reset any other user's password, and delete user accounts. Deleting a doctor from **Manage doctors** removes both the doctor profile and linked doctor login account. Deleting a doctor user from **Manage users** disables the linked doctor profile so it cannot accept new bookings. The currently logged-in admin account cannot delete itself.
+
+## Deploy to Vercel
+
+This project uses `backend.app:app` as its Flask entrypoint. The root `pyproject.toml` contains the Vercel configuration required to detect it.
+
+In Vercel Project Settings:
+
+1. Set **Root Directory** to the project root (`.`), not only `backend/`.
+2. Add `SECRET_KEY` under **Environment Variables** for Production, Preview, and Development.
+3. Deploy from the `main` branch or run `vercel --prod`.
+
+Keep `.env` local. Vercel uses the environment variable configured in the dashboard.

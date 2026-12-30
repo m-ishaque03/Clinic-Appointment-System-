@@ -42,3 +42,10 @@ def update_record(filename: str, record_id: str, updates: dict[str, Any]):
             write_json(filename, records)
             return records[index]
     return None
+
+def delete_record(filename: str, record_id: str) -> bool:
+    records = read_json(filename)
+    remaining = [record for record in records if record.get("id") != record_id]
+    if len(remaining) == len(records): return False
+    write_json(filename, remaining)
+    return True

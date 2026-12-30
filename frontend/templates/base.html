@@ -24,7 +24,7 @@
     <nav class="main-nav" aria-label="Primary navigation">
       <a href="{{ url_for('doctors') }}">Doctors</a>
       {% if session.get('user_id') %}
-        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>{% if session.get('role') == 'admin' %}<a href="{{ url_for('admin_dashboard') }}">Admin</a>{% endif %}
         <a href="{{ url_for('logout') }}">Logout</a>
       {% else %}
         <a href="{{ url_for('login') }}">Login</a>
@@ -46,5 +46,6 @@
   <script src="{{ url_for('static', filename='js/main.js') }}"></script>
 </body>
 </html>
+
 
 

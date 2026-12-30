@@ -4,7 +4,7 @@
 <div class="admin-layout">
   <aside class="admin-sidebar" aria-label="Admin navigation">
     <div class="sidebar-heading"><span class="brand-mark">+</span><div><strong>Admin portal</strong><small>Clinic operations</small></div></div>
-    <nav class="sidebar-nav"><a class="active" href="{{ url_for('admin_dashboard') }}">Overview</a><a href="{{ url_for('admin_doctors') }}">Manage doctors</a><a href="{{ url_for('admin_settings') }}">Website settings</a><a href="{{ url_for('doctors') }}">View public site</a></nav>
+    <nav class="sidebar-nav"><a class="active" href="{{ url_for('admin_dashboard') }}">Overview</a><a href="{{ url_for('admin_doctors') }}">Manage doctors</a><a href="{{ url_for('admin_settings') }}">Website settings</a><a href="{{ url_for('admin_users') }}">Manage users</a><a href="{{ url_for('doctors') }}">View public site</a></nav>
   </aside>
   <section class="admin-content">
     <div class="page-heading admin-heading"><div><p class="eyebrow">ADMINISTRATION</p><h1>Good day, {{ session.get('name') }}</h1><p class="muted">Manage your clinic website and care team from one place.</p></div><a class="button" href="{{ url_for('admin_doctors') }}">+ Add doctor</a></div>
@@ -13,3 +13,4 @@
   </section>
 </div>
 {% endblock %}
+

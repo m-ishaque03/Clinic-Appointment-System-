@@ -181,3 +181,28 @@ if __name__ == "__main__": app.run(debug=True, port=5001)
 ```
 
 Then open `http://127.0.0.1:5001`.
+
+## Book an appointment
+
+After a patient logs in:
+
+1. Open **Doctors** from the navbar.
+2. Click **Book appointment** on a doctor card, or click **Book an appointment** from the patient dashboard.
+3. Select a future date and one of the doctor's configured time slots.
+4. Enter the reason for the visit and click **Confirm booking request**.
+5. The form sends a JSON `POST /appointments/book` request using `fetch`.
+6. On success, the new appointment is saved in `database/appointments.json` with `Pending` status and appears on the patient dashboard.
+
+The backend rejects past dates, inactive or unknown doctors, unavailable time slots, and double-booked slots.
+
+## Doctor accounts and user administration
+
+When an admin adds a doctor from **Admin → Manage doctors**, the form requires a doctor email and password. The application creates:
+
+- A doctor profile in `database/doctors.json`
+- A linked login account in `database/users.json` with role `doctor`
+- A Werkzeug password hash instead of plain-text credentials
+
+The doctor can then sign in at `/login` using the email and password provided by the admin. Successful doctor logins open `/doctor/dashboard`, where the doctor can see assigned appointments and confirm, reject, or complete them.
+
+From **Admin → Manage users**, the admin can see patient, doctor, and admin accounts, reset any other user's password, and delete user accounts. Deleting a doctor from **Manage doctors** removes both the doctor profile and linked doctor login account. Deleting a doctor user from **Manage users** disables the linked doctor profile so it cannot accept new bookings. The currently logged-in admin account cannot delete itself.

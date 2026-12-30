@@ -6,5 +6,35 @@
     "role": "patient",
     "password_hash": "scrypt:32768:8:1$Fj9A5uuBv8hGscmU$631048c33434b6c65bf2657fabd887182e006e15da1750683975971f19440ab4b3ea8b4174fd9992dc02a671f2a4df83f2bf41fb1c05ca3880124ed59163a05c",
     "created_at": "2026-12-31"
+  },
+  {
+    "id": "492d45cf-57f6-4bd2-bd30-6a26ee7bc0c1",
+    "name": "Muhammad Ishaque",
+    "email": "ishaqbaloch5666@gmail.com",
+    "role": "admin",
+    "password_hash": "scrypt:32768:8:1$EIvLXJCHuuSoZeHY$8700aee48748c2f91016a0dba4a8eaed908639ad57da51feb04ce1ff2e01b2788126e437ae2e24ea323eee26923cab0f8d41f82399fe6d080a6c6d6ff497d4b9"
+  },
+  {
+    "id": "cb6e8081-7cee-4b0d-ad0b-066a68aaf9d9",
+    "name": "Muhammad Business",
+    "email": "ishaqbusiness5666@gmail.com",
+    "role": "patient",
+    "password_hash": "scrypt:32768:8:1$WlcOav7kYEa535FR$250e1d3823656b5d4391fc53374aa174ae562cb658653a1aeeed2bacc5446b6ad0891cb0354076afda76e3c577bf206fe1ee64552f3f5a1d68ad67c8bb22fa73",
+    "created_at": "2026-12-31"
+  },
+  {
+    "id": "5e74a120-3c88-46f8-971c-d2a2150bc731",
+    "name": "Muhammad hassaan",
+    "email": "ahassaan673@gmail.com",
+    "role": "doctor",
+    "doctor_id": "01538e62-7255-4d18-9bba-f6c958a80464",
+    "password_hash": "scrypt:32768:8:1$TwOdkc1r2iK7TDYC$71a81fe4c5e4e128a276baba9a37e62e4146f0fa535dacd76665d3553f0737b3f815833401b25cd15e12d12453b438d13578d7c50e2edd446d1a3fdde98f429e"
+  },
+  {
+    "id": "0e50a40e-73a8-4f71-9e77-711f70222878",
+    "name": "Muhammad Hassaan",
+    "email": "ahassaan673@hotmail.com",
+    "role": "admin",
+    "password_hash": "scrypt:32768:8:1$aUoNy4Pj3CwK9x4m$3c4c2fcd05105e9026c65f1290d52ae4d88cd86615e1e4ac29cdf8b19821535f0b195e5ba56a218ed7720ed963af3ae05cc33ffb8dcf1c4f2f28e6c3082c2a41"
   }
 ]

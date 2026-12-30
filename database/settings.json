@@ -1,1 +1,10 @@
-﻿[]
+[
+  {
+    "id": "clinic-settings",
+    "clinic_name": "ClinicCare",
+    "tagline": "Healthcare that fits your schedule.",
+    "phone": "03366375413",
+    "email": "mi3coder@gmail.com",
+    "address": "pakistan,sindh,karachi,guslistan-e-johar,Gohar Pride,"
+  }
+]

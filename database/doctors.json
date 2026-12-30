@@ -1,0 +1,11 @@
+﻿[
+  {
+    "id": "doctor-001",
+    "name": "Dr. Ahmed Khan",
+    "specialization": "Cardiologist",
+    "experience": "10 years",
+    "consultation_fee": 3000,
+    "available_days": ["Monday", "Wednesday", "Friday"],
+    "available_time_slots": ["10:00", "11:00", "12:00"]
+  }
+]

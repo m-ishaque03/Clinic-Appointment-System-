@@ -1,0 +1,2 @@
+﻿{% extends 'base.html' %}{% block title %}ClinicCare{% endblock %}{% block content %}<section class='hero'><div><p class='eyebrow'>MODERN CLINIC MANAGEMENT</p><h1>{{ clinic_settings.tagline or 'Healthcare that fits your schedule.' }}</h1><p>Book appointments and manage care in one secure place.</p><a class='button' href='{{ url_for('doctors') }}'>Find a doctor</a></div><div class='card highlight'>🩺<strong>Care starts here</strong><span>For patients, doctors, and administrators.</span></div></section>{% endblock %}
+

@@ -1,0 +1,10 @@
+[
+  {
+    "id": "06f28319-3ca7-47d3-9918-8ef3699098bb",
+    "name": "Muhammad Ishaq Baloch",
+    "email": "mi3coder@gmail.com",
+    "role": "patient",
+    "password_hash": "scrypt:32768:8:1$Fj9A5uuBv8hGscmU$631048c33434b6c65bf2657fabd887182e006e15da1750683975971f19440ab4b3ea8b4174fd9992dc02a671f2a4df83f2bf41fb1c05ca3880124ed59163a05c",
+    "created_at": "2026-12-31"
+  }
+]

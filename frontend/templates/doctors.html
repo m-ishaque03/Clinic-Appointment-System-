@@ -1,2 +1,29 @@
-﻿{% extends 'base.html' %}{% block title %}Doctors{% endblock %}{% block content %}<section class='page-heading'><p class='eyebrow'>OUR SPECIALISTS</p><h1>Find the right doctor</h1></section><section class='grid'>{% for doctor in doctors %}<article class='card'><div class='avatar'>{{ doctor.name[:1] }}</div><h2>{{ doctor.name }}</h2><p>{{ doctor.specialization }}</p><p class="muted">{{ doctor.experience or "Experienced clinician" }}</p><a class="button button-sm" href="{{ url_for('book_appointment', doctor_id=doctor.id) }}">Book appointment</a></article>{% else %}<div class='card muted'>No doctors have been added yet.</div>{% endfor %}</section>{% endblock %}
-
+{% extends 'base.html' %}{% block title %}Our Doctors | ClinicCare{% endblock %}{% block content %}<section
+    class="page-heading">
+    <div>
+        <p class="eyebrow">OUR CARE TEAM</p>
+        <h1>Find the right doctor</h1>
+        <p class="page-lede">Choose a specialist and request a time that works for you.</p>
+    </div>
+</section>
+<section class="doctor-grid">{% for doctor in doctors %}<article class="doctor-card">
+        <div class="doctor-card-top">
+            <div class="avatar">{{ doctor.name[:1] }}</div><span class="availability"><span
+                    class="status-dot"></span>Accepting requests</span>
+        </div>
+        <h2>{{ doctor.name }}</h2>
+        <p class="specialty">{{ doctor.specialization }}</p>
+        <div class="doctor-details">
+            <p><strong>Qualifications</strong><span>{{ doctor.qualifications or 'Qualified medical professional'
+                    }}</span></p>
+            <p><strong>Experience</strong><span>{{ doctor.experience or 'Experienced clinician' }}</span></p>
+            <p><strong>Available</strong><span>{{ doctor.available_days|join(', ') if doctor.available_days else 'By
+                    appointment' }}</span></p>
+            <p><strong>Hours</strong><span>{{ doctor.available_time_slots|join(' · ') if doctor.available_time_slots
+                    else 'Contact clinic' }}</span></p>
+        </div><a class="button button-full" href="{{ url_for('book_appointment', doctor_id=doctor.id) }}">Book
+            appointment <span aria-hidden="true">→</span></a>
+    </article>{% else %}<div class="empty-state">
+        <h2>No doctors available yet</h2>
+        <p class="muted">Please check back soon or contact the clinic.</p>
+    </div>{% endfor %}</section>{% endblock %}

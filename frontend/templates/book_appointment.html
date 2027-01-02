@@ -1,50 +1,81 @@
 ﻿{% extends 'base.html' %}
 {% block title %}Book Appointment | ClinicCare{% endblock %}
 {% block content %}
-<section class="form-card booking-card">
-  <p class="eyebrow">APPOINTMENT REQUEST</p><h1>Book an appointment</h1><p class="muted">Choose a specialist, future date, and available time. Your request will be sent as <strong>Pending</strong>.</p>
-  <div class="booking-message" data-booking-message role="alert" hidden></div>
-  <form id="booking-form" action="{{ url_for('book_appointment') }}" method="post">
-    <label>Doctor<select name="doctor_id" id="doctor-select" required><option value="">Select a doctor</option>{% for doctor in doctors %}<option value="{{ doctor.id }}" data-slots="{{ doctor.available_time_slots|join('|') }}" {% if selected_doctor and selected_doctor.id == doctor.id %}selected{% endif %}>{{ doctor.name }} — {{ doctor.specialization }}</option>{% endfor %}</select></label>
-    <label>Appointment date<input type="date" name="date" id="appointment-date" required></label>
-    <label>Available time<select name="time" id="time-select" required disabled><option value="">Select a doctor first</option></select></label>
-    <label>Reason for visit<textarea name="reason" placeholder="Briefly describe why you need an appointment" required></textarea></label>
-    <button class="button" type="submit">Confirm booking request</button>
-  </form>
+<section class="booking-layout">
+  <div class="booking-intro">
+    <p class="eyebrow">APPOINTMENT REQUEST</p>
+    <h1>Book an appointment</h1>
+    <p class="page-lede">It only takes a minute. Choose a doctor, a future date, and one of their available times.</p>
+    <ol class="steps">
+      <li class="active"><span>1</span>
+        <div><strong>Choose a doctor</strong><small>Find the right specialist</small></div>
+      </li>
+      <li><span>2</span>
+        <div><strong>Pick a date and time</strong><small>Select from available slots</small></div>
+      </li>
+      <li><span>3</span>
+        <div><strong>Send your request</strong><small>The clinic will review it</small></div>
+      </li>
+    </ol>
+    <div class="info-note"><strong>What happens next?</strong><span>Your request starts as <span
+          class="status status-pending">Pending</span>. You’ll see any update on your dashboard.</span></div>
+  </div>
+  <section class="form-card booking-card">
+    <p class="eyebrow">APPOINTMENT REQUEST</p>
+    <h1>Book an appointment</h1>
+    <p class="muted">Choose a specialist, future date, and available time. Your request will be sent as
+      <strong>Pending</strong>.</p>
+    <div class="booking-message" data-booking-message role="alert" hidden></div>
+    <form id="booking-form" action="{{ url_for('book_appointment') }}" method="post">
+      <label>Doctor<select name="doctor_id" id="doctor-select" required>
+          <option value="">Select a doctor</option>{% for doctor in doctors %}<option value="{{ doctor.id }}"
+            data-slots="{{ doctor.available_time_slots|join('|') }}" {% if selected_doctor and
+            selected_doctor.id==doctor.id %}selected{% endif %}>{{ doctor.name }} — {{ doctor.specialization }}</option>
+          {% endfor %}
+        </select></label>
+      <label>Appointment date<input type="date" name="date" id="appointment-date" required></label>
+      <label>Available time<select name="time" id="time-select" required disabled>
+          <option value="">Select a doctor first</option>
+        </select></label>
+      <label>Reason for visit<textarea name="reason" placeholder="Briefly describe why you need an appointment"
+          required></textarea></label>
+      <button class="button" type="submit">Confirm booking request</button>
+    </form>
+  </section>
 </section>
 <script>
-(function () {
-  var form = document.getElementById("booking-form");
-  var doctorSelect = document.getElementById("doctor-select");
-  var timeSelect = document.getElementById("time-select");
-  var dateInput = document.getElementById("appointment-date");
-  var message = document.querySelector("[data-booking-message]");
-  var today = new Date().toISOString().split("T")[0];
-  dateInput.min = today;
+  (function () {
+    var form = document.getElementById("booking-form");
+    var doctorSelect = document.getElementById("doctor-select");
+    var timeSelect = document.getElementById("time-select");
+    var dateInput = document.getElementById("appointment-date");
+    var message = document.querySelector("[data-booking-message]");
+    var today = new Date().toISOString().split("T")[0];
+    dateInput.min = today;
 
-  function updateSlots() {
-    var option = doctorSelect.options[doctorSelect.selectedIndex];
-    var slots = option && option.dataset.slots ? option.dataset.slots.split("|").filter(Boolean) : [];
-    timeSelect.innerHTML = "";
-    if (!slots.length) { timeSelect.innerHTML = "<option value=''>No time slots configured</option>"; timeSelect.disabled = true; return; }
-    timeSelect.innerHTML = "<option value=''>Select a time</option>" + slots.map(function (slot) { return "<option value='" + slot.replace(/'/g, "&#39;") + "'>" + slot + "</option>"; }).join("");
-    timeSelect.disabled = false;
-  }
+    function updateSlots() {
+      var option = doctorSelect.options[doctorSelect.selectedIndex];
+      var slots = option && option.dataset.slots ? option.dataset.slots.split("|").filter(Boolean) : [];
+      timeSelect.innerHTML = "";
+      if (!slots.length) { timeSelect.innerHTML = "<option value=''>No time slots configured</option>"; timeSelect.disabled = true; return; }
+      timeSelect.innerHTML = "<option value=''>Select a time</option>" + slots.map(function (slot) { return "<option value='" + slot.replace(/'/g, "&#39;") + "'>" + slot + "</option>"; }).join("");
+      timeSelect.disabled = false;
+    }
 
-  function showMessage(text, isError) { message.hidden = false; message.textContent = text; message.className = "booking-message " + (isError ? "error" : "success"); }
-  doctorSelect.addEventListener("change", updateSlots);
-  updateSlots();
-  form.addEventListener("submit", async function (event) {
-    event.preventDefault();
-    var submit = form.querySelector("button[type='submit']"); submit.disabled = true; submit.textContent = "Booking…";
-    try {
-      var response = await fetch(form.action, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
-      var data = await response.json();
-      if (!response.ok) throw new Error(data.error || "Unable to create the appointment.");
-      showMessage("Appointment request sent successfully. Redirecting to your dashboard…", false);
-      setTimeout(function () { window.location.href = "{{ url_for('patient_dashboard') }}"; }, 700);
-    } catch (error) { showMessage(error.message, true); submit.disabled = false; submit.textContent = "Confirm booking request"; }
-  });
-}());
+    function showMessage(text, isError) { message.hidden = false; message.textContent = text; message.className = "booking-message " + (isError ? "error" : "success"); }
+    doctorSelect.addEventListener("change", updateSlots);
+    updateSlots();
+    form.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      var submit = form.querySelector("button[type='submit']"); submit.disabled = true; submit.textContent = "Booking…";
+      try {
+        var response = await fetch(form.action, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
+        var data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Unable to create the appointment.");
+        showMessage("Appointment request sent successfully. Redirecting to your dashboard…", false);
+        setTimeout(function () { window.location.href = "{{ url_for('patient_dashboard') }}"; }, 700);
+      } catch (error) { showMessage(error.message, true); submit.disabled = false; submit.textContent = "Confirm booking request"; }
+    });
+  }());
 </script>
 {% endblock %}

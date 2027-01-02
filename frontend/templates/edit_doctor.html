@@ -1,4 +1,48 @@
 ﻿{% extends 'base.html' %}
 {% block title %}Edit Doctor | ClinicCare{% endblock %}
-{% block content %}<div class="admin-layout"><aside class="admin-sidebar" aria-label="Admin navigation"><div class="sidebar-heading"><span class="brand-mark">+</span><div><strong>Admin portal</strong><small>Clinic operations</small></div></div><nav class="sidebar-nav"><a href="{{ url_for('admin_dashboard') }}">Overview</a><a class="active" href="{{ url_for('admin_doctors') }}">Manage doctors</a><a href="{{ url_for('admin_settings') }}">Website settings</a><a href="{{ url_for('admin_users') }}">Manage users</a></nav></aside><section class="admin-content"><div class="page-heading"><p class="eyebrow">CARE TEAM</p><h1>Edit doctor</h1><p class="muted">Update the public profile for {{ doctor.name }}.</p></div><section class="form-card admin-form"><form method="post"><label>Full name<input name="name" value="{{ doctor.name }}" required></label><label>Email<input type="email" name="email" value="{{ doctor.email or '' }}"></label><label>Phone<input name="phone" value="{{ doctor.phone or '' }}"></label><label>Login email<input type="email" name="email" value="{{ account.email if account else doctor.email or '' }}" required></label><label>New password <span class="muted">(leave blank to keep current)</span><input type="password" name="password" minlength="8" placeholder="Enter a new password only if changing it"></label><label>Specialization<input name="specialization" value="{{ doctor.specialization }}" required></label><label>Qualifications<input name="qualifications" value="{{ doctor.qualifications or '' }}"></label><label>Experience<input name="experience" value="{{ doctor.experience or '' }}"></label><label>Consultation fee<input name="consultation_fee" type="number" min="0" value="{{ doctor.consultation_fee or '' }}"></label><label>Available days<input name="available_days" value="{{ doctor.available_days|join(', ') if doctor.available_days is iterable and doctor.available_days is not string else doctor.available_days or '' }}"></label><label>Time slots<input name="available_time_slots" value="{{ doctor.available_time_slots|join(', ') if doctor.available_time_slots is iterable and doctor.available_time_slots is not string else doctor.available_time_slots or '' }}"></label><label class="checkbox-label"><input type="checkbox" name="is_active" {% if doctor.get('is_active', true) %}checked{% endif %}> Published and available for booking</label><div class="form-actions"><a class="button button-ghost" href="{{ url_for('admin_doctors') }}">Cancel</a><button class="button" type="submit">Save changes</button></div></form>{% if doctor.get('is_active', true) %}<form method="post" action="{{ url_for('deactivate_doctor', doctor_id=doctor.id) }}" class="deactivate-form"><button class="text-danger" type="submit">Deactivate this doctor</button></form>{% endif %}</section></section></div>{% endblock %}
-
+{% block content %}<div class="admin-layout">
+    <aside class="admin-sidebar" aria-label="Admin navigation">
+        <div class="sidebar-heading"><span class="brand-mark">+</span>
+            <div><strong>Admin portal</strong><small>Clinic operations</small></div>
+        </div>
+        <nav class="sidebar-nav"><a href="{{ url_for('admin_dashboard') }}">Overview</a><a class="active"
+                href="{{ url_for('admin_doctors') }}">Manage doctors</a><a
+                href="{{ url_for('admin_settings') }}">Website settings</a><a href="{{ url_for('admin_users') }}">Manage
+                users</a></nav>
+    </aside>
+    <section class="admin-content">
+        <div class="page-heading">
+            <p class="eyebrow">CARE TEAM</p>
+            <h1>Edit doctor</h1>
+            <p class="muted">Update the public profile for {{ doctor.name }}.</p>
+        </div>
+        <section class="form-card admin-form">
+            <form method="post"><label>Full name<input name="name" value="{{ doctor.name }}"
+                        required></label><label>Email<input type="email" name="email"
+                        value="{{ doctor.email or '' }}"></label><label>Phone<input name="phone"
+                        value="{{ doctor.phone or '' }}"></label><label>Login email<input type="email" name="email"
+                        value="{{ account.email if account else doctor.email or '' }}" required></label><label>New
+                    password <span class="muted">(leave blank to keep current)</span><input type="password"
+                        name="password" minlength="8"
+                        placeholder="Enter a new password only if changing it"></label><label>Specialization<input
+                        name="specialization" value="{{ doctor.specialization }}"
+                        required></label><label>Qualifications<input name="qualifications"
+                        value="{{ doctor.qualifications or '' }}"></label><label>Experience<input name="experience"
+                        value="{{ doctor.experience or '' }}"></label><label>Consultation fee<input
+                        name="consultation_fee" type="number" min="0"
+                        value="{{ doctor.consultation_fee or '' }}"></label><label>Available days<input
+                        name="available_days"
+                        value="{{ doctor.available_days|join(', ') if doctor.available_days is iterable and doctor.available_days is not string else doctor.available_days or '' }}"></label><label>Time
+                    slots<input name="available_time_slots"
+                        value="{{ doctor.available_time_slots|join(', ') if doctor.available_time_slots is iterable and doctor.available_time_slots is not string else doctor.available_time_slots or '' }}"></label><label
+                    class="checkbox-label"><input type="checkbox" name="is_active" {% if doctor.get('is_active', true)
+                        %}checked{% endif %}> Published and available for booking</label>
+                <div class="form-actions"><a class="button button-ghost"
+                        href="{{ url_for('admin_doctors') }}">Cancel</a><button class="button" type="submit">Save
+                        changes</button></div>
+            </form>{% if doctor.get('is_active', true) %}<form method="post"
+                action="{{ url_for('deactivate_doctor', doctor_id=doctor.id) }}" class="deactivate-form"><button
+                    class="text-danger" type="submit">Deactivate this doctor</button></form>{% endif %}
+        </section>
+    </section>
+</div>{% endblock %}

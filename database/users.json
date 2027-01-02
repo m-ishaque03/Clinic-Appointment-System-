@@ -36,5 +36,13 @@
     "email": "ahassaan673@hotmail.com",
     "role": "admin",
     "password_hash": "scrypt:32768:8:1$aUoNy4Pj3CwK9x4m$3c4c2fcd05105e9026c65f1290d52ae4d88cd86615e1e4ac29cdf8b19821535f0b195e5ba56a218ed7720ed963af3ae05cc33ffb8dcf1c4f2f28e6c3082c2a41"
+  },
+  {
+    "id": "b4d10fbd-452e-4b25-a7d2-e1f9db2beb4a",
+    "name": "Dr. Ali Khan",
+    "email": "ali.khan@gmail.com",
+    "role": "doctor",
+    "doctor_id": "a1b2c3d4-5e6f-7g8h-9i0j-k1l2m3n4o5p6",
+    "password_hash": "scrypt:32768:8:1$2qAdTXtfy1EnMUdE$09623cdc516f90bdb3701da2fc98d6ddaab583109f4238063800a639a9bb6153194642965df5a52d56621803bc2b6a2067bef5b959f4ff4b06249bee56094a3e"
   }
 ]

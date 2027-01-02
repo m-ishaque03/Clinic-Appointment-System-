@@ -60,7 +60,14 @@ def dashboard():
 def patient_dashboard():
     denied = protected("patient")
     if denied: return denied
-    appointments = [a for a in read_json("appointments.json") if a.get("patient_id") == session["user_id"]]
+    doctors = {doctor.get("id"): doctor for doctor in read_json("doctors.json")}
+    appointments = []
+    for appointment in read_json("appointments.json"):
+        if appointment.get("patient_id") == session["user_id"]:
+            appointment = dict(appointment)
+            appointment["doctor_name"] = doctors.get(appointment.get("doctor_id"), {}).get("name", "Clinic doctor")
+            appointments.append(appointment)
+    appointments.sort(key=lambda item: (item.get("date", "9999-12-31"), item.get("time", "")))
     return render_template("patient_dashboard.html", appointments=appointments)
 
 @app.get("/doctor/dashboard")
@@ -84,8 +91,31 @@ def doctor_appointment_status(appointment_id):
     else: update_record("appointments.json", appointment_id, {"status": status}); flash(f"Appointment marked {status.lower()}.", "success")
     return redirect(url_for("doctor_dashboard"))
 
+@app.post("/admin/appointments/<appointment_id>/status")
+def admin_appointment_status(appointment_id):
+    denied = protected("admin")
+    if denied: return denied
+    status = request.form.get("status", "")
+    if status not in {"Confirmed", "Rejected", "Cancelled", "Completed"}:
+        flash("Invalid appointment status.", "error")
+    elif update_record("appointments.json", appointment_id, {"status": status}):
+        flash(f"Appointment marked {status.lower()}.", "success")
+    else:
+        flash("Appointment not found.", "error")
+    return redirect(url_for("admin_dashboard"))
+
 @app.get("/doctors")
 def doctors(): return render_template("doctors.html", doctors=[d for d in read_json("doctors.json") if d.get("is_active", True)])
+
+@app.get("/about")
+def about(): return render_template("about.html")
+
+@app.route("/contact", methods=["GET", "POST"])
+def contact():
+    if request.method == "POST":
+        flash("Thanks for reaching out. The clinic team will get back to you soon.", "success")
+        return redirect(url_for("contact"))
+    return render_template("contact.html")
 
 @app.route("/appointments/book", methods=["GET", "POST"])
 def book_appointment():

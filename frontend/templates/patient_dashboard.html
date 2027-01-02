@@ -1,2 +1,41 @@
-﻿{% extends 'base.html' %}{% block title %}Patient Dashboard{% endblock %}{% block content %}<section class='page-heading'><div><p class='eyebrow'>PATIENT DASHBOARD</p><h1>Welcome, {{ session.get('name') }}</h1></div><a class='button' href='{{ url_for('doctors') }}'>Book an appointment</a></section><section class='card'><h2>Your appointments</h2>{% if appointments %}<table><tr><th>Date</th><th>Time</th><th>Status</th></tr>{% for a in appointments %}<tr><td>{{ a.date }}</td><td>{{ a.time }}</td><td>{{ a.status }}</td></tr>{% endfor %}</table>{% else %}<p class='muted'>No appointments yet.</p>{% endif %}</section>{% endblock %}
-
+{% extends 'base.html' %}{% block title %}My Appointments | ClinicCare{% endblock %}{% block content %}<section
+    class="page-heading dashboard-heading">
+    <div>
+        <p class="eyebrow">PATIENT DASHBOARD</p>
+        <h1>Good to see you, {{ session.get('name') }}</h1>
+        <p class="page-lede">Keep track of your requests and upcoming visits.</p>
+    </div><a class="button" href="{{ url_for('doctors') }}">+ Book an appointment</a>
+</section>
+<section class="dashboard-summary">
+    <div class="summary-card"><span class="summary-icon">◷</span>
+        <div><strong>{{ appointments|length }}</strong><span>Total appointments</span></div>
+    </div>
+    <div class="summary-card"><span class="summary-icon teal">✓</span>
+        <div><strong>{{ appointments|selectattr('status', 'equalto', 'Confirmed')|list|length }}</strong><span>Confirmed
+                visits</span></div>
+    </div>
+    <div class="summary-card"><span class="summary-icon amber">!</span>
+        <div><strong>{{ appointments|selectattr('status', 'equalto', 'Pending')|list|length }}</strong><span>Pending
+                requests</span></div>
+    </div>
+</section>
+<section class="card appointments-panel">
+    <div class="section-header">
+        <div>
+            <p class="eyebrow">YOUR CARE PLAN</p>
+            <h2>Appointments</h2>
+        </div><span class="muted">Upcoming and recent requests</span>
+    </div>{% if appointments %}<div class="appointment-list">{% for a in appointments %}<article
+            class="appointment-item">
+            <div class="appointment-date"><strong>{{ a.date[8:10] }}</strong><span>{{ a.date[5:7] }}/{{ a.date[:4]
+                    }}</span></div>
+            <div class="appointment-info">
+                <h3>{{ a.doctor_name }}</h3>
+                <p>{{ a.time }} · Appointment request</p><small>{{ a.reason or 'No reason provided' }}</small>
+            </div><span class="status status-{{ a.status|lower }}">{{ a.status }}</span>
+        </article>{% endfor %}</div>{% else %}<div class="empty-state">
+        <h2>No appointments yet</h2>
+        <p class="muted">When you request a visit, it will appear here with its current status.</p><a
+            class="button button-secondary" href="{{ url_for('doctors') }}">Find a doctor</a>
+    </div>{% endif %}
+</section>{% endblock %}

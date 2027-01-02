@@ -3,14 +3,74 @@
 {% block content %}
 <div class="admin-layout">
   <aside class="admin-sidebar" aria-label="Admin navigation">
-    <div class="sidebar-heading"><span class="brand-mark">+</span><div><strong>Admin portal</strong><small>Clinic operations</small></div></div>
-    <nav class="sidebar-nav"><a class="active" href="{{ url_for('admin_dashboard') }}">Overview</a><a href="{{ url_for('admin_doctors') }}">Manage doctors</a><a href="{{ url_for('admin_settings') }}">Website settings</a><a href="{{ url_for('admin_users') }}">Manage users</a><a href="{{ url_for('doctors') }}">View public site</a></nav>
+    <div class="sidebar-heading"><span class="brand-mark">+</span>
+      <div><strong>Admin portal</strong><small>Clinic operations</small></div>
+    </div>
+    <nav class="sidebar-nav"><a class="active" href="{{ url_for('admin_dashboard') }}">Overview</a><a
+        href="{{ url_for('admin_doctors') }}">Manage doctors</a><a href="{{ url_for('admin_settings') }}">Website
+        settings</a><a href="{{ url_for('admin_users') }}">Manage users</a><a href="{{ url_for('doctors') }}">View
+        public site</a></nav>
   </aside>
   <section class="admin-content">
-    <div class="page-heading admin-heading"><div><p class="eyebrow">ADMINISTRATION</p><h1>Good day, {{ session.get('name') }}</h1><p class="muted">Manage your clinic website and care team from one place.</p></div><a class="button" href="{{ url_for('admin_doctors') }}">+ Add doctor</a></div>
-    <section class="stats-grid" aria-label="Clinic statistics"><article class="stat-card"><span>Active doctors</span><strong>{{ doctors|selectattr('is_active', 'ne', false)|list|length }}</strong><small>Care team members</small></article><article class="stat-card"><span>Patients</span><strong>{{ patients|length }}</strong><small>Registered patients</small></article><article class="stat-card"><span>Appointments</span><strong>{{ appointments|length }}</strong><small>All time bookings</small></article></section>
-    <section class="card admin-section"><div class="section-header"><div><h2>Doctor management</h2><p class="muted">Quick view of your clinic specialists.</p></div><a href="{{ url_for('admin_doctors') }}">View all →</a></div><div class="table-wrap"><table><thead><tr><th>Doctor</th><th>Specialization</th><th>Status</th><th>Action</th></tr></thead><tbody>{% for doctor in doctors[:5] %}<tr><td><strong>{{ doctor.name }}</strong><br><span class="muted">{{ doctor.email or 'No email added' }}</span></td><td>{{ doctor.specialization }}</td><td><span class="status {{ 'status-success' if doctor.get('is_active', true) else 'status-danger' }}">{{ 'Active' if doctor.get('is_active', true) else 'Inactive' }}</span></td><td><a class="text-button" href="{{ url_for('edit_doctor', doctor_id=doctor.id) }}">Edit</a></td></tr>{% else %}<tr><td colspan="4" class="muted">No doctors yet. Add your first doctor to publish them on the website.</td></tr>{% endfor %}</tbody></table></div></section>
+    <div class="page-heading admin-heading">
+      <div>
+        <p class="eyebrow">ADMINISTRATION</p>
+        <h1>Good day, {{ session.get('name') }}</h1>
+        <p class="muted">Manage your clinic website and care team from one place.</p>
+      </div><a class="button" href="{{ url_for('admin_doctors') }}">+ Add doctor</a>
+    </div>
+    <section class="stats-grid" aria-label="Clinic statistics">
+      <article class="stat-card"><span>Pending requests</span><strong>{{ appointments|selectattr('status', 'equalto',
+          'Pending')|list|length }}</strong><small>Need a decision</small></article>
+      <article class="stat-card"><span>Confirmed visits</span><strong>{{ appointments|selectattr('status', 'equalto',
+          'Confirmed')|list|length }}</strong><small>Ready for care</small></article>
+      <article class="stat-card"><span>Patients</span><strong>{{ patients|length }}</strong><small>Registered
+          patients</small></article>
+    </section>
+    <section class="card admin-section">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">WORK QUEUE</p>
+          <h2>Appointment requests</h2>
+          <p class="muted">Review pending requests and keep patients informed.</p>
+        </div><select class="table-filter" data-table-filter aria-label="Filter appointments">
+          <option value="all">All statuses</option>
+          <option value="Pending">Pending</option>
+          <option value="Confirmed">Confirmed</option>
+          <option value="Rejected">Rejected</option>
+          <option value="Cancelled">Cancelled</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table id="appointments-table">
+          <thead>
+            <tr>
+              <th>Patient</th>
+              <th>Date &amp; time</th>
+              <th>Doctor</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>{% for appointment in appointments|sort(attribute='date') %}<tr data-status="{{ appointment.status }}">
+              <td><strong>{{ appointment.patient_id }}</strong><br><span class="muted">Request #{{ appointment.id
+                  }}</span></td>
+              <td>{{ appointment.date }}<br><span class="muted">{{ appointment.time }}</span></td>
+              <td>{{ (doctors|selectattr('id','equalto',appointment.doctor_id)|list|first).name if
+                (doctors|selectattr('id','equalto',appointment.doctor_id)|list) else 'Unknown doctor' }}</td>
+              <td><span class="status status-{{ appointment.status|lower }}">{{ appointment.status }}</span></td>
+              <td>{% if appointment.status == 'Pending' %}<form class="action-group" method="post"
+                  action="{{ url_for('admin_appointment_status', appointment_id=appointment.id) }}"><button
+                    class="button button-xs button-secondary" name="status" value="Confirmed"
+                    type="submit">Confirm</button><button class="button button-xs button-danger" name="status"
+                    value="Rejected" type="submit">Reject</button></form>{% else %}<span class="muted">Reviewed</span>{%
+                endif %}</td>
+            </tr>{% else %}<tr>
+              <td colspan="5" class="muted">No appointment requests yet.</td>
+            </tr>{% endfor %}</tbody>
+        </table>
+      </div>
+    </section>
   </section>
 </div>
 {% endblock %}
-

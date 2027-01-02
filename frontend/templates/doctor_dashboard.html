@@ -1,3 +1,54 @@
 ﻿{% extends 'base.html' %}
 {% block title %}Doctor Dashboard | ClinicCare{% endblock %}
-{% block content %}<div class="admin-layout"><aside class="admin-sidebar" aria-label="Doctor navigation"><div class="sidebar-heading"><span class="brand-mark">+</span><div><strong>Doctor portal</strong><small>{{ doctor.name or session.get('name') }}</small></div></div><nav class="sidebar-nav"><a class="active" href="{{ url_for('doctor_dashboard') }}">My appointments</a><a href="{{ url_for('doctors') }}">Public directory</a></nav></aside><section class="admin-content"><div class="page-heading"><div><p class="eyebrow">DOCTOR DASHBOARD</p><h1>My appointments</h1><p class="muted">Review patient appointment requests and update their status.</p></div></div><section class="card admin-section"><div class="table-wrap"><table><thead><tr><th>Date</th><th>Time</th><th>Patient ID</th><th>Reason</th><th>Status</th><th>Update</th></tr></thead><tbody>{% for appointment in appointments %}<tr><td>{{ appointment.date }}</td><td>{{ appointment.time }}</td><td>{{ appointment.patient_id }}</td><td>{{ appointment.reason or '—' }}</td><td><span class="status">{{ appointment.status }}</span></td><td><form class="user-action-form" method="post" action="{{ url_for('doctor_appointment_status', appointment_id=appointment.id) }}"><select name="status" aria-label="Update appointment status"><option value="Confirmed">Confirm</option><option value="Rejected">Reject</option><option value="Completed">Complete</option></select><button class="button button-sm" type="submit">Save</button></form></td></tr>{% else %}<tr><td colspan="6" class="muted">No appointments assigned to you yet.</td></tr>{% endfor %}</tbody></table></div></section></section></div>{% endblock %}
+{% block content %}<div class="admin-layout">
+    <aside class="admin-sidebar" aria-label="Doctor navigation">
+        <div class="sidebar-heading"><span class="brand-mark">+</span>
+            <div><strong>Doctor portal</strong><small>{{ doctor.name or session.get('name') }}</small></div>
+        </div>
+        <nav class="sidebar-nav"><a class="active" href="{{ url_for('doctor_dashboard') }}">My appointments</a><a
+                href="{{ url_for('doctors') }}">Public directory</a></nav>
+    </aside>
+    <section class="admin-content">
+        <div class="page-heading">
+            <div>
+                <p class="eyebrow">DOCTOR DASHBOARD</p>
+                <h1>My appointments</h1>
+                <p class="muted">Review patient appointment requests and update their status.</p>
+            </div>
+        </div>
+        <section class="card admin-section">
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Patient ID</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+                            <th>Update</th>
+                        </tr>
+                    </thead>
+                    <tbody>{% for appointment in appointments %}<tr>
+                            <td>{{ appointment.date }}</td>
+                            <td>{{ appointment.time }}</td>
+                            <td>{{ appointment.patient_id }}</td>
+                            <td>{{ appointment.reason or '—' }}</td>
+                            <td><span class="status">{{ appointment.status }}</span></td>
+                            <td>
+                                <form class="user-action-form" method="post"
+                                    action="{{ url_for('doctor_appointment_status', appointment_id=appointment.id) }}">
+                                    <select name="status" aria-label="Update appointment status">
+                                        <option value="Confirmed">Confirm</option>
+                                        <option value="Rejected">Reject</option>
+                                        <option value="Completed">Complete</option>
+                                    </select><button class="button button-sm" type="submit">Save</button></form>
+                            </td>
+                        </tr>{% else %}<tr>
+                            <td colspan="6" class="muted">No appointments assigned to you yet.</td>
+                        </tr>{% endfor %}</tbody>
+                </table>
+            </div>
+        </section>
+    </section>
+</div>{% endblock %}

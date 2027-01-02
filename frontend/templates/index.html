@@ -1,2 +1,67 @@
-﻿{% extends 'base.html' %}{% block title %}ClinicCare{% endblock %}{% block content %}<section class='hero'><div><p class='eyebrow'>MODERN CLINIC MANAGEMENT</p><h1>{{ clinic_settings.tagline or 'Healthcare that fits your schedule.' }}</h1><p>Book appointments and manage care in one secure place.</p><a class='button' href='{{ url_for('doctors') }}'>Find a doctor</a></div><div class='card highlight'>🩺<strong>Care starts here</strong><span>For patients, doctors, and administrators.</span></div></section>{% endblock %}
-
+{% extends 'base.html' %}{% block title %}{{ clinic_settings.clinic_name or 'ClinicCare' }} | Appointments made simple{%
+endblock %}{% block content %}
+<section class="hero hero-video" data-hero><video class="hero-video-media" autoplay muted loop playsinline
+        preload="metadata" aria-hidden="true">
+        <source src="{{ url_for('static', filename='videos/HeroPageBg.mp4') }}" type="video/mp4">
+    </video>
+    <div class="hero-video-overlay" aria-hidden="true"></div>
+    <div class="hero-content">
+        <p class="eyebrow hero-eyebrow">WELCOME TO {{ clinic_settings.clinic_name or 'CLINICCARE' }}</p>
+        <h1>{{ clinic_settings.tagline or 'Healthcare that fits your schedule.' }}</h1>
+        <p class="hero-lede">Find the right specialist, choose a convenient time, and keep track of every request from
+            one calm, secure place.</p>
+        <div class="hero-actions"><a class="button" href="{{ url_for('doctors') }}">Book an appointment <span
+                    aria-hidden="true">→</span></a><a class="button button-ghost" href="{{ url_for('doctors') }}">Meet
+                our doctors</a></div>
+    </div>
+</section>
+<section class="section-block offer-section">
+    <div class="section-intro">
+        <div>
+            <p class="eyebrow">WHAT WE OFFER</p>
+            <h2>Care built around you</h2>
+        </div>
+        <p class="muted">A simpler way to find care, request a visit, and stay informed from your first click to your
+            follow-up.</p>
+    </div>
+    <div class="offer-grid">
+        <article class="offer-card offer-card-large">
+            <div class="offer-card-copy">
+                <p class="offer-kicker">PERSONALIZED SUPPORT</p>
+                <h3>Patient care</h3>
+                <p>Feel supported at every step with clear information and a care team that keeps your next step simple.
+                </p>
+            </div><img class="offer-image offer-image-care"
+                src="{{ url_for('static', filename='images/download.webp') }}" alt="Doctor supporting a patient"
+                loading="lazy"><a class="offer-arrow" href="{{ url_for('about') }}"
+                aria-label="Learn more about patient care">→</a>
+        </article>
+        <article class="offer-card offer-card-specialist">
+            <div class="offer-card-copy">
+                <p class="offer-kicker">MEET YOUR CARE TEAM</p>
+                <h3>Find a specialist</h3>
+                <p>Compare specializations, qualifications, experience, and available days.</p>
+            </div><img class="offer-image offer-image-specialist"
+                src="{{ url_for('static', filename='images/download (1).webp') }}" alt="Doctor speaking with a patient"
+                loading="lazy"><a class="offer-arrow" href="{{ url_for('doctors') }}" aria-label="Find a doctor">→</a>
+        </article>
+        <article class="offer-card offer-card-booking">
+            <div class="offer-card-copy">
+                <p class="offer-kicker">EASY APPOINTMENTS</p>
+                <h3>Choose your time</h3>
+                <p>Request a convenient appointment using only the time slots that are available.</p>
+            </div><img class="offer-image offer-image-booking"
+                src="{{ url_for('static', filename='images/download (2).webp') }}"
+                alt="Clinician writing an appointment note" loading="lazy"><a class="offer-arrow"
+                href="{{ url_for('doctors') }}" aria-label="Book an appointment">→</a>
+        </article>
+    </div>
+</section>
+<section class="hours-card">
+    <div>
+        <p class="eyebrow">PLAN YOUR VISIT</p>
+        <h2>We’re here when you need us</h2>
+        <p class="muted">Monday to Saturday · 9:00 AM to 6:00 PM</p>
+    </div><a class="text-button" href="{{ url_for('doctors') }}">See available doctors →</a>
+</section>
+{% endblock %}

@@ -15,11 +15,15 @@
     <div class="header-inner"><a class="brand" href="{{ url_for('index') }}"
         aria-label="{{ clinic_settings.clinic_name or 'ClinicCare' }} home"><span class="brand-mark"
           aria-hidden="true">+</span><span>{{ clinic_settings.clinic_name or 'ClinicCare' }}</span></a>
-      <nav class="main-nav" aria-label="Primary navigation"><a href="{{ url_for('index') }}">Home</a><a
+    <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false"
+      aria-controls="primary-navigation" aria-label="Open navigation menu">
+      <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+    <nav class="main-nav" id="primary-navigation" aria-label="Primary navigation" data-primary-nav><a href="{{ url_for('index') }}">Home</a><a
           href="{{ url_for('doctors') }}">Doctors</a><a href="{{ url_for('about') }}">About</a><a
-          href="{{ url_for('contact') }}">Contact</a>{% if session.get('user_id') %}<a
-          href="{{ url_for('dashboard') }}">Dashboard</a>{% if session.get('role') == 'admin' %}<a
-          href="{{ url_for('admin_dashboard') }}">Admin</a>{% endif %}<a href="{{ url_for('logout') }}">Logout</a>{%
+          href="{{ url_for('contact') }}">Contact</a>{% if session.get('user_id') %}{% if
+          session.get('role') == 'admin' %}<a href="{{ url_for('admin_dashboard') }}">Admin</a>{% else %}<a
+          href="{{ url_for('dashboard') }}">Dashboard</a>{% endif %}<a href="{{ url_for('logout') }}">Logout</a>{%
         else %}<a href="{{ url_for('login') }}">Login</a><a class="button button-sm"
           href="{{ url_for('register') }}">Register</a>{% endif %}<button class="theme-toggle" type="button"
           data-theme-toggle aria-label="Switch theme"><span class="theme-icon theme-icon-sun"
@@ -62,5 +66,6 @@
   </footer>{% endif %}
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block page_scripts %}{% endblock %}
 </body>
 </html>

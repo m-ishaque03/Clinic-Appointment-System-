@@ -30,9 +30,7 @@ Create these files:
 - data/users.json
 - data/doctors.json
 - data/appointments.json
-- data/prescriptions.json
-- data/payments.json
-- data/notifications.json
+- data/feedbacks.json
 - data/settings.json
 
 IMPORTANT:
@@ -461,9 +459,7 @@ Clinic-Appointment-System/
 │   ├── users.json
 │   ├── doctors.json
 │   ├── appointments.json
-│   ├── prescriptions.json
-│   ├── payments.json
-│   ├── notifications.json
+│   ├── feedbacks.json
 │   └── settings.json
 │
 ├── utils/

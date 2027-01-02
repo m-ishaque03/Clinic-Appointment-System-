@@ -49,6 +49,38 @@
     });
   }
 
+  var menuToggle = document.querySelector("[data-menu-toggle]");
+  var primaryNav = document.querySelector("[data-primary-nav]");
+  if (menuToggle && primaryNav) {
+    var siteHeader = menuToggle.closest(".site-header");
+    function setMenuOpen(isOpen) {
+      primaryNav.classList.toggle("is-open", isOpen);
+      siteHeader.classList.toggle("mobile-menu-open", isOpen);
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+    }
+
+    siteHeader.classList.add("has-mobile-nav");
+    menuToggle.addEventListener("click", function () {
+      setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true");
+    });
+    primaryNav.addEventListener("click", function (event) {
+      if (event.target.closest("a")) setMenuOpen(false);
+    });
+    document.addEventListener("click", function (event) {
+      if (!siteHeader.contains(event.target)) setMenuOpen(false);
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+        setMenuOpen(false);
+        menuToggle.focus();
+      }
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 900) setMenuOpen(false);
+    });
+  }
+
   if (hero) {
     var heroItems = hero.querySelectorAll(".hero-eyebrow, h1, .hero-lede, .hero-actions");
     if (window.gsap && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -57,6 +89,18 @@
     } else {
       heroItems.forEach(function (item) { item.classList.add("is-visible"); });
     }
+  }
+
+  var authPage = document.querySelector("[data-auth-page]");
+  if (authPage && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    authPage.querySelectorAll("[data-auth-switch]").forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target) return;
+        event.preventDefault();
+        authPage.classList.add("is-switching");
+        window.setTimeout(function () { window.location.assign(link.href); }, 160);
+      });
+    });
   }
 
   document.querySelectorAll("form").forEach(function (form) {

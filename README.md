@@ -145,9 +145,7 @@ The application initializes and uses these JSON files:
 - `users.json`
 - `doctors.json`
 - `appointments.json`
-- `prescriptions.json`
-- `payments.json`
-- `notifications.json`
+- `feedbacks.json`
 - `settings.json`
 
 Do not replace JSON files with a SQL database. Back up the `database/` folder before making major data changes.

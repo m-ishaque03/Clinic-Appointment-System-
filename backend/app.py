@@ -1,4 +1,4 @@
-﻿from datetime import date
+﻿from datetime import date, datetime, timezone
 from flask import Flask, flash, jsonify, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
 from backend.config import FRONTEND_DIR, SECRET_KEY
@@ -113,7 +113,21 @@ def about(): return render_template("about.html")
 @app.route("/contact", methods=["GET", "POST"])
 def contact():
     if request.method == "POST":
-        flash("Thanks for reaching out. The clinic team will get back to you soon.", "success")
+        name = request.form.get("name", "").strip()
+        email = request.form.get("email", "").strip()
+        message = request.form.get("message", "").strip()
+        if not name or not email or not message:
+            flash("Please complete your name, email, and message.", "error")
+        elif len(name) > 120 or len(email) > 254 or len(message) > 5000:
+            flash("Please shorten your name, email, or message and try again.", "error")
+        else:
+            add_record("feedbacks.json", {
+                "name": name,
+                "email": email,
+                "message": message,
+                "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            })
+            flash("Thanks for reaching out. The clinic team will get back to you soon.", "success")
         return redirect(url_for("contact"))
     return render_template("contact.html")
 
@@ -205,6 +219,13 @@ def admin_users():
     denied = protected("admin")
     if denied: return denied
     return render_template("admin_users.html", users=read_json("users.json"), active_page="users")
+
+@app.get("/admin/feedbacks")
+def admin_feedbacks():
+    denied = protected("admin")
+    if denied: return denied
+    feedbacks = sorted(read_json("feedbacks.json"), key=lambda item: item.get("created_at", ""), reverse=True)
+    return render_template("admin_feedbacks.html", feedbacks=feedbacks, active_page="feedbacks")
 
 @app.post("/admin/users/<user_id>/password")
 def admin_change_password(user_id):

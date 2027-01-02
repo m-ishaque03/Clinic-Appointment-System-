@@ -1,7 +1,37 @@
-﻿{% extends 'base.html' %}{% block title %}Register{% endblock %}{% block content %}<section class='form-card'>
-    <p class='eyebrow'>JOIN CLINICCARE</p>
-    <h1>Create account</h1>
-    <form method='post'><label>Full name<input name='name' required></label><label>Email<input type='email' name='email'
-                required></label><label>Password<input type='password' name='password' minlength='8'
-                required></label><button class='button'>Register</button></form>
-</section>{% endblock %}
+{% extends 'base.html' %}
+{% block title %}Create account | ClinicCare{% endblock %}
+{% block content %}
+<section class="auth-page" data-auth-page>
+  <div class="auth-visual">
+    <img src="{{ url_for('static', filename='images/download (2).webp') }}" alt="A clinician writing notes during a patient visit" loading="lazy">
+    <div class="auth-visual-shade"></div>
+    <div class="auth-visual-content">
+      <p class="auth-visual-label"><span class="status-dot" aria-hidden="true"></span> A SIMPLER WAY TO PLAN CARE</p>
+      <h2>Start with a clear next step.</h2>
+      <p>Create an account to request appointments and keep track of what comes next.</p>
+    </div>
+    <span class="auth-visual-brand" aria-hidden="true"><span class="brand-mark">+</span> ClinicCare</span>
+  </div>
+
+  <section class="form-card auth-card" aria-labelledby="auth-title">
+    <span class="auth-mark" aria-hidden="true">+</span>
+    <p class="eyebrow">JOIN CLINICCARE</p>
+    <h1 id="auth-title">Create your account</h1>
+    <p class="auth-description muted">A few details are all you need to get started.</p>
+    <form method="post">
+      <label>Full name
+        <input name="name" autocomplete="name" placeholder="Your full name" required>
+      </label>
+      <label>Email address
+        <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+      </label>
+      <label>Password
+        <input type="password" name="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required>
+      </label>
+      <button class="button" type="submit"><span>Create account</span><span aria-hidden="true">→</span></button>
+    </form>
+    <p class="auth-switch">Already have an account? <a href="{{ url_for('login') }}" data-auth-switch>Sign in <span aria-hidden="true">→</span></a></p>
+    <p class="auth-help">Need a hand? <a href="{{ url_for('contact') }}">Contact the clinic</a></p>
+  </section>
+</section>
+{% endblock %}

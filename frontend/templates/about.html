@@ -1,1 +1,50 @@
-{% extends 'base.html' %}{% block title %}About | ClinicCare{% endblock %}{% block content %}<section class="simple-page"><p class="eyebrow">ABOUT {{ clinic_settings.clinic_name or 'CLINICCARE' }}</p><h1>Thoughtful care, made easier.</h1><p class="page-lede">{{ clinic_settings.clinic_name or 'ClinicCare' }} helps patients request appointments with confidence while giving clinic staff a clear way to manage the day-to-day queue.</p><div class="about-grid"><article class="feature-card"><span class="feature-icon">♡</span><h2>Patient-first</h2><p>Clear language, visible next steps, and status updates that are easy to understand.</p></article><article class="feature-card"><span class="feature-icon">⌁</span><h2>Well organised</h2><p>A single place for doctors, appointment requests, and clinic operations.</p></article><article class="feature-card"><span class="feature-icon">✓</span><h2>Trustworthy</h2><p>Your appointment request is protected by the same account checks already built into the system.</p></article></div></section>{% endblock %}
+{% extends 'base.html' %}
+{% block title %}About | ClinicCare{% endblock %}
+{% block content %}
+<section class="about-page">
+  <div class="about-hero">
+    <div class="about-copy">
+      <p class="eyebrow">ABOUT {{ clinic_settings.clinic_name or 'CLINICCARE' }}</p>
+      <h1>Thoughtful care, made easier.</h1>
+      <p class="page-lede">{{ clinic_settings.clinic_name or 'ClinicCare' }} helps patients request appointments with confidence while giving clinic staff a clear way to manage the day-to-day queue.</p>
+      <div class="about-actions">
+        <a class="button" href="{{ url_for('doctors') }}">Meet the care team <span aria-hidden="true">→</span></a>
+        <a class="button button-ghost" href="{{ url_for('contact') }}">Get in touch</a>
+      </div>
+      <p class="about-promise"><span class="status-dot" aria-hidden="true"></span> Clear next steps, from your first visit to follow-up.</p>
+    </div>
+    <div class="about-image-card">
+      <img src="{{ url_for('static', filename='images/download (1).webp') }}" alt="A doctor talking with a patient during a consultation" loading="lazy">
+      <div class="about-image-caption">
+        <span class="about-caption-mark" aria-hidden="true">+</span>
+        <span><strong>Care starts with a conversation</strong><small>Helping make each step feel a little simpler.</small></span>
+      </div>
+    </div>
+  </div>
+
+  <section class="about-principles" aria-labelledby="about-principles-title">
+    <div class="about-section-heading">
+      <p class="eyebrow">WHAT MATTERS TO US</p>
+      <h2 id="about-principles-title">Care coordination with people at the center.</h2>
+      <p class="muted">ClinicCare brings appointment requests and clinic operations into one clear, easy-to-follow experience.</p>
+    </div>
+    <div class="about-grid">
+      <article class="feature-card">
+        <span class="feature-icon" aria-hidden="true">♡</span>
+        <h3>Patient-first</h3>
+        <p>Clear language, visible next steps, and status updates that are easy to understand.</p>
+      </article>
+      <article class="feature-card">
+        <span class="feature-icon" aria-hidden="true">⌁</span>
+        <h3>Well organised</h3>
+        <p>A single place for doctors, appointment requests, and clinic operations.</p>
+      </article>
+      <article class="feature-card">
+        <span class="feature-icon" aria-hidden="true">✓</span>
+        <h3>Thoughtfully designed</h3>
+        <p>A straightforward experience helps patients and clinic staff stay on the same page.</p>
+      </article>
+    </div>
+  </section>
+</section>
+{% endblock %}

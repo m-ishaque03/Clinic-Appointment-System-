@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Feedbacks | ClinicCare{% endblock %}
+{% block content %}
+<div class="admin-layout">
+  <aside class="admin-sidebar" aria-label="Admin navigation">
+    <div class="sidebar-heading">
+      <span class="brand-mark" aria-hidden="true">+</span>
+      <div><strong>Admin portal</strong><small>Clinic operations</small></div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="{{ url_for('admin_dashboard') }}">Overview</a>
+      <a href="{{ url_for('admin_doctors') }}">Manage doctors</a>
+      <a href="{{ url_for('admin_settings') }}">Website settings</a>
+      <a href="{{ url_for('admin_users') }}">Manage users</a>
+      <a class="active" href="{{ url_for('admin_feedbacks') }}" aria-current="page">Feedbacks</a>
+      <a href="{{ url_for('doctors') }}">View public site</a>
+    </nav>
+  </aside>
+
+  <section class="admin-content feedbacks-content">
+    <header class="page-heading">
+      <div>
+        <p class="eyebrow">PATIENT MESSAGES</p>
+        <h1>Feedbacks</h1>
+        <p class="muted">Messages submitted through the Contact page, newest first.</p>
+      </div>
+      <span class="feedback-count">{{ feedbacks|length }} total</span>
+    </header>
+
+    <section class="feedback-list" aria-label="Submitted feedback">
+      {% for feedback in feedbacks %}
+      <article class="card feedback-card">
+        <header class="feedback-header">
+          <div>
+            <h2>{{ feedback.name }}</h2>
+            <a href="mailto:{{ feedback.email }}">{{ feedback.email }}</a>
+          </div>
+          <time class="feedback-date" datetime="{{ feedback.created_at }}">{{ feedback.created_at|replace('T', ' ')|replace('+00:00', ' UTC') }}</time>
+        </header>
+        <p class="feedback-message">{{ feedback.message }}</p>
+      </article>
+      {% else %}
+      <div class="card empty-state">
+        <h2>No feedback yet</h2>
+        <p class="muted">Messages sent through the Contact page will appear here.</p>
+      </div>
+      {% endfor %}
+    </section>
+  </section>
+</div>
+{% endblock %}

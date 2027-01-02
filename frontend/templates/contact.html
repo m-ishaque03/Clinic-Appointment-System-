@@ -1,1 +1,57 @@
-{% extends 'base.html' %}{% block title %}Contact | ClinicCare{% endblock %}{% block content %}<section class="contact-layout"><div><p class="eyebrow">WE’RE HERE TO HELP</p><h1>Contact the clinic</h1><p class="page-lede">Have a question about an appointment or our services? Send a message and our team will respond during clinic hours.</p><div class="contact-details"><p><strong>Phone</strong><span>{{ clinic_settings.phone or '+92 300 1234567' }}</span></p><p><strong>Email</strong><span>{{ clinic_settings.email or 'hello@cliniccare.com' }}</span></p><p><strong>Hours</strong><span>Monday–Saturday · 9:00 AM–6:00 PM</span></p></div></div><section class="form-card"><p class="eyebrow">SEND A MESSAGE</p><form method="post"><label>Your name<input name="name" autocomplete="name" required></label><label>Email<input type="email" name="email" autocomplete="email" required></label><label>How can we help?<textarea name="message" required placeholder="Tell us briefly what you need help with"></textarea></label><button class="button" type="submit">Send message</button></form></section></section>{% endblock %}
+{% extends 'base.html' %}
+{% block title %}Contact | ClinicCare{% endblock %}
+{% block content %}
+<section class="contact-page">
+  <div class="contact-intro">
+    <div class="contact-heading">
+      <p class="eyebrow">WE’RE HERE TO HELP</p>
+      <h1>Let’s talk about your care.</h1>
+      <p class="page-lede">Have a question about an appointment or our services? Send us a message and the ClinicCare team will respond during clinic hours.</p>
+    </div>
+    <div class="contact-image-card">
+      <img src="{{ url_for('static', filename='images/download (6).webp') }}" alt="A family meeting with a clinic care team" loading="lazy">
+      <div class="contact-image-caption">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span><strong>Care that listens</strong><small>Friendly support from first question to follow-up.</small></span>
+      </div>
+    </div>
+    <div class="contact-details">
+      <div class="contact-detail">
+        <span class="contact-detail-icon" aria-hidden="true">☎</span>
+        <p><strong>Call the clinic</strong><span>{{ clinic_settings.phone or '+92 300 1234567' }}</span></p>
+      </div>
+      <div class="contact-detail">
+        <span class="contact-detail-icon" aria-hidden="true">@</span>
+        <p><strong>Email us</strong><span>{{ clinic_settings.email or 'hello@cliniccare.com' }}</span></p>
+      </div>
+      <div class="contact-detail">
+        <span class="contact-detail-icon" aria-hidden="true">◷</span>
+        <p><strong>Clinic hours</strong><span>Monday–Saturday · 9:00 AM–6:00 PM</span></p>
+      </div>
+    </div>
+  </div>
+
+  <section class="form-card contact-form-card">
+    <div class="contact-form-heading">
+      <p class="eyebrow">SEND A MESSAGE</p>
+      <h2>How can we help?</h2>
+      <p class="muted">Share a few details and we’ll get back to you soon.</p>
+    </div>
+    <form method="post">
+      <div class="contact-field-grid">
+        <label>Your name
+          <input name="name" autocomplete="name" maxlength="120" placeholder="e.g. Ayesha Khan" required>
+        </label>
+        <label>Email address
+          <input type="email" name="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
+        </label>
+      </div>
+      <label>How can we help?
+        <textarea name="message" maxlength="5000" required placeholder="Tell us briefly what you need help with"></textarea>
+      </label>
+      <button class="button" type="submit">Send message <span aria-hidden="true">→</span></button>
+      <p class="form-note">Your message is only used by the ClinicCare team to respond to your request.</p>
+    </form>
+  </section>
+</section>
+{% endblock %}

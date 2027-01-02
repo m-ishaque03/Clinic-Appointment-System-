@@ -1,6 +1,34 @@
-﻿{% extends 'base.html' %}{% block title %}Login{% endblock %}{% block content %}<section class='form-card'>
-    <p class='eyebrow'>WELCOME BACK</p>
-    <h1>Sign in</h1>
-    <form method='post'><label>Email<input type='email' name='email' required></label><label>Password<input
-                type='password' name='password' required></label><button class='button'>Sign in</button></form>
-</section>{% endblock %}
+{% extends 'base.html' %}
+{% block title %}Sign in | ClinicCare{% endblock %}
+{% block content %}
+<section class="auth-page" data-auth-page>
+  <div class="auth-visual">
+    <img src="{{ url_for('static', filename='images/download (2).webp') }}" alt="A clinician writing notes during a patient visit" loading="lazy">
+    <div class="auth-visual-shade"></div>
+    <div class="auth-visual-content">
+      <p class="auth-visual-label"><span class="status-dot" aria-hidden="true"></span> YOUR CARE, IN ONE PLACE</p>
+      <h2>Make room for what matters: getting the care you need.</h2>
+      <p>Keep appointment requests and next steps easy to find.</p>
+    </div>
+    <span class="auth-visual-brand" aria-hidden="true"><span class="brand-mark">+</span> ClinicCare</span>
+  </div>
+
+  <section class="form-card auth-card" aria-labelledby="auth-title">
+    <span class="auth-mark" aria-hidden="true">+</span>
+    <p class="eyebrow">WELCOME BACK</p>
+    <h1 id="auth-title">Sign in</h1>
+    <p class="auth-description muted">Use your ClinicCare account to continue.</p>
+    <form method="post">
+      <label>Email address
+        <input type="email" name="email" autocomplete="username" placeholder="you@example.com" required>
+      </label>
+      <label>Password
+        <input type="password" name="password" autocomplete="current-password" placeholder="Enter your password" required>
+      </label>
+      <button class="button" type="submit"><span>Sign in</span><span aria-hidden="true">→</span></button>
+    </form>
+    <p class="auth-switch">New to ClinicCare? <a href="{{ url_for('register') }}" data-auth-switch>Create an account <span aria-hidden="true">→</span></a></p>
+    <p class="auth-help">Need a hand? <a href="{{ url_for('contact') }}">Contact the clinic</a></p>
+  </section>
+</section>
+{% endblock %}

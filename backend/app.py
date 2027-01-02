@@ -1,15 +1,28 @@
-﻿from datetime import date, datetime, timezone
+﻿from datetime import datetime, timezone
 from flask import Flask, flash, jsonify, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
-from backend.config import FRONTEND_DIR, SECRET_KEY
+from backend.config import BACKEND_DIR, PAKISTAN_TIMEZONE, SECRET_KEY
 from backend.utils.json_storage import add_record, delete_record, get_record_by_id, read_json, update_record
 
-app = Flask(__name__, template_folder=str(FRONTEND_DIR / "templates"), static_folder=str(FRONTEND_DIR / "static"))
+app = Flask(__name__, template_folder=str(BACKEND_DIR / "templates"), static_folder=str(BACKEND_DIR / "static"))
 app.config["SECRET_KEY"] = SECRET_KEY
 
 @app.context_processor
 def inject_clinic_settings():
-    return {"clinic_settings": get_record_by_id("settings.json", "clinic-settings") or {"clinic_name": "ClinicCare", "tagline": "Healthcare that fits your schedule."}}
+    return {
+        "clinic_settings": get_record_by_id("settings.json", "clinic-settings") or {"clinic_name": "ClinicCare", "tagline": "Healthcare that fits your schedule."},
+        "pakistan_today": datetime.now(PAKISTAN_TIMEZONE).date().isoformat(),
+    }
+
+@app.template_filter("pakistan_datetime")
+def pakistan_datetime(value):
+    try:
+        timestamp = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError:
+        return value
+    if timestamp.tzinfo is None:
+        timestamp = timestamp.replace(tzinfo=timezone.utc)
+    return timestamp.astimezone(PAKISTAN_TIMEZONE).strftime("%d %b %Y, %I:%M %p PKT")
 
 def protected(role=None):
     if "user_id" not in session: return redirect(url_for("login"))
@@ -31,7 +44,7 @@ def register():
         users = read_json("users.json"); email = request.form.get("email", "").lower()
         if email_taken(email): flash("Email already registered.", "error")
         else:
-            add_record("users.json", {"name": request.form.get("name", ""), "email": email, "role": "patient", "password_hash": generate_password_hash(request.form.get("password", "")), "created_at": date.today().isoformat()})
+            add_record("users.json", {"name": request.form.get("name", ""), "email": email, "role": "patient", "password_hash": generate_password_hash(request.form.get("password", "")), "created_at": datetime.now(PAKISTAN_TIMEZONE).date().isoformat()})
             flash("Registration successful. Please log in.", "success"); return redirect(url_for("login"))
     return render_template("register.html")
 
@@ -133,15 +146,21 @@ def contact():
 
 @app.route("/appointments/book", methods=["GET", "POST"])
 def book_appointment():
-    denied = protected("patient")
-    if denied: return denied
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+    if session.get("role") != "patient":
+        message = "Only patient accounts can book appointments. Admin and doctor accounts cannot book a doctor."
+        if request.is_json:
+            return jsonify(error=message), 403
+        flash(message, "booking-denied")
+        return redirect(url_for("doctors"))
     active_doctors = [doctor for doctor in read_json("doctors.json") if doctor.get("is_active", True)]
     if request.method == "GET":
         selected_doctor = get_record_by_id("doctors.json", request.args.get("doctor_id", ""))
         if selected_doctor and not selected_doctor.get("is_active", True): selected_doctor = None
         return render_template("book_appointment.html", doctors=active_doctors, selected_doctor=selected_doctor)
     payload = request.get_json(silent=True) or request.form; doctor_id = payload.get("doctor_id"); appointment_date = payload.get("date"); slot = payload.get("time")
-    if not doctor_id or not appointment_date or not slot or appointment_date < date.today().isoformat(): return jsonify(error="Choose a valid future date, doctor, and time."), 400
+    if not doctor_id or not appointment_date or not slot or appointment_date < datetime.now(PAKISTAN_TIMEZONE).date().isoformat(): return jsonify(error="Choose a valid future date, doctor, and time."), 400
     doctor = get_record_by_id("doctors.json", doctor_id)
     if not doctor or not doctor.get("is_active", True): return jsonify(error="Doctor not found or inactive."), 404
     allowed_slots = doctor.get("available_time_slots", [])
@@ -167,7 +186,7 @@ def admin_doctors():
         elif email_taken(email): flash("That email is already used by another account.", "error")
         else:
             doctor = add_record("doctors.json", data)
-            add_record("users.json", {"name": data["name"], "email": email, "role": "doctor", "doctor_id": doctor["id"], "password_hash": generate_password_hash(password), "created_at": date.today().isoformat()})
+            add_record("users.json", {"name": data["name"], "email": email, "role": "doctor", "doctor_id": doctor["id"], "password_hash": generate_password_hash(password), "created_at": datetime.now(PAKISTAN_TIMEZONE).date().isoformat()})
             flash("Doctor profile and login account created successfully.", "success"); return redirect(url_for("admin_doctors"))
     return render_template("admin_doctors.html", doctors=read_json("doctors.json"), active_page="doctors")
 

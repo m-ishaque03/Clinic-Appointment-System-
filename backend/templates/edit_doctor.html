@@ -33,7 +33,7 @@
                         value="{{ doctor.consultation_fee or '' }}"></label><label>Available days<input
                         name="available_days"
                         value="{{ doctor.available_days|join(', ') if doctor.available_days is iterable and doctor.available_days is not string else doctor.available_days or '' }}"></label><label>Time
-                    slots<input name="available_time_slots"
+                    slots <span class="muted">(PKT)</span><input name="available_time_slots"
                         value="{{ doctor.available_time_slots|join(', ') if doctor.available_time_slots is iterable and doctor.available_time_slots is not string else doctor.available_time_slots or '' }}"></label><label
                     class="checkbox-label"><input type="checkbox" name="is_active" {% if doctor.get('is_active', true)
                         %}checked{% endif %}> Published and available for booking</label>

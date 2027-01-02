@@ -31,4 +31,4 @@ Thumbs.db
 instance/
 
 # Local generated assets
-frontend/static/uploads/
+backend/static/uploads/

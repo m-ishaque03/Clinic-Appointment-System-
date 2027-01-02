@@ -3,7 +3,77 @@
     "id": "57d30126-468c-415d-b5dc-8b47d50284f7",
     "name": "Muhammad Ishaque",
     "email": "mi3coder@gmail.com",
-    "message": "I am  face problem in login my account",
+    "message": "I am experiencing difficulties logging into my account. I am unable to access my account successfully and would appreciate assistance in resolving this issue.",
     "created_at": "2027-01-02T16:12:14+00:00"
+  },
+  {
+    "id": "a12b3456-c789-4def-9012-3456789abcde",
+    "name": "Ahmed Raza",
+    "email": "ahmed.raza@example.com",
+    "message": "The appointment booking process is simple and user-friendly. However, it would be helpful to receive an email confirmation after booking an appointment.",
+    "created_at": "2027-01-02T10:30:00+00:00"
+  },
+  {
+    "id": "b23c4567-d890-4efa-8123-456789abcdef",
+    "name": "Fatima Noor",
+    "email": "fatima.noor@example.com",
+    "message": "I had difficulty finding an available appointment with my preferred doctor. Please consider adding more available time slots.",
+    "created_at": "2027-01-01T14:20:00+00:00"
+  },
+  {
+    "id": "c34d5678-e901-4fab-9234-56789abcdef0",
+    "name": "Usman Ali",
+    "email": "usman.ali@example.com",
+    "message": "The website has a clean design and is easy to navigate. I especially like the patient dashboard because it allows me to manage my appointments easily.",
+    "created_at": "2026-12-31T11:45:00+00:00"
+  },
+  {
+    "id": "d45e6789-f012-4abc-8345-6789abcdef01",
+    "name": "Ayesha Khan",
+    "email": "ayesha.khan@example.com",
+    "message": "I booked an appointment successfully, but I would like to receive notifications whenever my appointment status changes.",
+    "created_at": "2026-12-30T09:15:00+00:00"
+  },
+  {
+    "id": "e56f7890-a123-4bcd-9456-789abcdef012",
+    "name": "Bilal Ahmed",
+    "email": "bilal.ahmed@example.com",
+    "message": "The doctor information section is useful. It would be even better if doctor profiles included their profile pictures and detailed professional experience.",
+    "created_at": "2026-12-29T16:40:00+00:00"
+  },
+  {
+    "id": "f6789012-b345-4cde-8567-89abcdef0123",
+    "name": "Hina Malik",
+    "email": "hina.malik@example.com",
+    "message": "I appreciate the ability to view my previous and upcoming appointments in one place. The system makes appointment management much easier.",
+    "created_at": "2026-12-28T12:10:00+00:00"
+  },
+  {
+    "id": "a7890123-c456-4def-9678-9abcdef01234",
+    "name": "Hassan Raza",
+    "email": "hassan.raza@example.com",
+    "message": "I encountered an issue while resetting my password. The password reset process should be made simpler and more reliable.",
+    "created_at": "2026-12-27T15:25:00+00:00"
+  },
+  {
+    "id": "b8901234-d567-4efa-8789-abcdef012345",
+    "name": "Sana Javed",
+    "email": "sana.javed@example.com",
+    "message": "The website works well on my mobile phone. I would recommend adding more mobile-friendly features and improving page loading speed.",
+    "created_at": "2026-12-26T13:50:00+00:00"
+  },
+  {
+    "id": "c9012345-e678-4fab-9890-bcdef0123456",
+    "name": "Omar Farooq",
+    "email": "omar.farooq@example.com",
+    "message": "Overall, I am satisfied with the clinic appointment system. It is convenient, organized, and saves time when booking appointments.",
+    "created_at": "2026-12-25T10:05:00+00:00"
+  },
+  {
+    "id": "5b6b570b-0448-47b4-b2b2-e69fe8610291",
+    "name": "Muhammad Ishaq Baloch",
+    "email": "mi3coder@gmail.com",
+    "message": "Testing website",
+    "created_at": "2027-01-02T16:53:32+00:00"
   }
 ]

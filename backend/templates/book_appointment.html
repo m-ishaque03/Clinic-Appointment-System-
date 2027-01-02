@@ -5,7 +5,7 @@
   <div class="booking-intro">
     <p class="eyebrow">APPOINTMENT REQUEST</p>
     <h1>Book an appointment</h1>
-    <p class="page-lede">It only takes a minute. Choose a doctor, a future date, and one of their available times.</p>
+    <p class="page-lede">It only takes a minute. Choose a doctor, a future date, and one of their available times in Pakistan Standard Time (PKT).</p>
     <ol class="steps">
       <li class="active"><span>1</span>
         <div><strong>Choose a doctor</strong><small>Find the right specialist</small></div>
@@ -33,7 +33,7 @@
             selected_doctor.id==doctor.id %}selected{% endif %}>{{ doctor.name }} — {{ doctor.specialization }}</option>
           {% endfor %}
         </select></label>
-      <label>Appointment date<input type="date" name="date" id="appointment-date" required></label>
+      <label>Appointment date<input type="date" name="date" id="appointment-date" min="{{ pakistan_today }}" required></label>
       <label>Available time<select name="time" id="time-select" required disabled>
           <option value="">Select a doctor first</option>
         </select></label>
@@ -48,11 +48,7 @@
     var form = document.getElementById("booking-form");
     var doctorSelect = document.getElementById("doctor-select");
     var timeSelect = document.getElementById("time-select");
-    var dateInput = document.getElementById("appointment-date");
     var message = document.querySelector("[data-booking-message]");
-    var today = new Date().toISOString().split("T")[0];
-    dateInput.min = today;
-
     function updateSlots() {
       var option = doctorSelect.options[doctorSelect.selectedIndex];
       var slots = option && option.dataset.slots ? option.dataset.slots.split("|").filter(Boolean) : [];

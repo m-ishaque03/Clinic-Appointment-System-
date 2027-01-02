@@ -5,7 +5,7 @@
     "doctor_id": "01538e62-7255-4d18-9bba-f6c958a80464",
     "date": "2026-12-31",
     "time": "11:00",
-    "reason": "I have problem in my friend my friend is not helping me in my this project i make this full project by myself.",
+    "reason": "I am experiencing difficulties with my project because my friend is not contributing to the work. I have been managing and completing the entire project on my own. I would like guidance on how to handle this situation.",
     "status": "Confirmed"
   },
   {
@@ -14,7 +14,7 @@
     "doctor_id": "01538e62-7255-4d18-9bba-f6c958a80464",
     "date": "2027-01-01",
     "time": "11:00",
-    "reason": "study karo",
+    "reason": "I need guidance on improving my study routine, managing my time effectively, and staying focused on my academic goals.",
     "status": "Rejected"
   },
   {
@@ -23,7 +23,7 @@
     "doctor_id": "a1b2c3d4-5e6f-7g8h-9i0j-k1l2m3n4o5p6",
     "date": "2027-01-08",
     "time": "11:00",
-    "reason": "jaho bai\n",
+    "reason": "I would like to discuss my personal concerns and receive professional guidance and advice.",
     "status": "Completed"
   }
 ]

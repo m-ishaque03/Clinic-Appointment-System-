@@ -55,7 +55,7 @@
           <tbody>{% for appointment in appointments|sort(attribute='date') %}<tr data-status="{{ appointment.status }}">
               <td><strong>{{ appointment.patient_id }}</strong><br><span class="muted">Request #{{ appointment.id
                   }}</span></td>
-              <td>{{ appointment.date }}<br><span class="muted">{{ appointment.time }}</span></td>
+              <td>{{ appointment.date }}<br><span class="muted">{{ appointment.time }} PKT</span></td>
               <td>{{ (doctors|selectattr('id','equalto',appointment.doctor_id)|list|first).name if
                 (doctors|selectattr('id','equalto',appointment.doctor_id)|list) else 'Unknown doctor' }}</td>
               <td><span class="status status-{{ appointment.status|lower }}">{{ appointment.status }}</span></td>
